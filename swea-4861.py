@@ -3,18 +3,18 @@ T = int(input())
 
 for tc in range(1, T+1):
     N, M = map(int,input().split())
-    array = [list(input()) for _ in range(N)]
+    grid_10x10 = [list(input()) for _ in range(N)]
     ans = ""
 
-    for i in range(N):
-        for j in range(N - M + 1):
-            word = "".join(array[i][j : j + M])
+    for col in range(N):
+        for row in range(N - M + 1):
+            word = "".join(grid_10x10[col][row : row + M])
             if word == word[::-1]:
                 ans = word
 
-        for j in range(N):
-            for i in range(N - M + 1):
-                word = "".join(array[i + k][j] for k in range(M))
+        for row in range(N):
+            for col in range(N - M + 1):
+                word = "".join(grid_10x10[col + k][row] for k in range(M))
                 if word == word[::-1]:
                     ans = word
 
